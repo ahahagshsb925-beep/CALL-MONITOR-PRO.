@@ -9,8 +9,9 @@ from .monitor import CallMonitor
 logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO), format='%(asctime)s | %(levelname)s | %(name)s | %(message)s')
 log = logging.getLogger('call-monitor-pro')
 async def main():
-    required = [settings.api_id, settings.api_hash, settings.bot_token, settings.user_session, settings.admin_ids]
-    if not all(required): raise RuntimeError('Set TELEGRAM_API_ID, TELEGRAM_API_HASH, BOT_TOKEN, USER_SESSION and ADMIN_IDS in Railway Variables')
+    required = {'TELEGRAM_API_ID': settings.api_id, 'TELEGRAM_API_HASH': settings.api_hash, 'BOT_TOKEN': settings.bot_token, 'USER_SESSION': settings.user_session, 'ADMIN_IDS': settings.admin_ids}
+    missing = [name for name, value in required.items() if not value]
+    if missing: raise RuntimeError('Missing or empty Railway Variables: ' + ', '.join(missing))
     Path(settings.data_dir).mkdir(parents=True, exist_ok=True)
     db = Database(os.path.join(settings.data_dir, 'call_monitor.sqlite3'))
     user = TelegramClient(StringSession(settings.user_session), settings.api_id, settings.api_hash)
