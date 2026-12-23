@@ -1,2 +1,3 @@
 Telethon==1.42.0
 python-dotenv==1.2.1
+py-tgcalls[telethon]==3.0.1
