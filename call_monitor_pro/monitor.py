@@ -1,5 +1,5 @@
 import logging
-from telethon import types
+from telethon import types, utils
 log=logging.getLogger(__name__)
 class CallMonitor:
     def __init__(self,user,bot,db,settings): self.user,self.bot,self.db,self.settings=user,bot,db,settings; self.call_chats={}
@@ -10,7 +10,7 @@ class CallMonitor:
     async def on_raw_update(self,update):
         try:
             if isinstance(update,types.UpdateGroupCall):
-                chat=await self.user.get_peer_id(update.peer)
+                chat=utils.get_peer_id(types.PeerChannel(update.chat_id))
                 self.call_chats[update.call.id]=chat
                 return
             if not isinstance(update,types.UpdateGroupCallParticipants): return
