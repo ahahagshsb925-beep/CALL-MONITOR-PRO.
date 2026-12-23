@@ -23,7 +23,7 @@ class CallMonitor:
         # The silent track is refreshed before it ends so the monitor remains connected.
         while chat in self.active_calls:
             try:
-                self.calls.play(chat, self.silence_path)
+                await self.calls.play(chat, self.silence_path)
                 log.info('Monitoring account joined voice chat silently: %s', chat)
                 await asyncio.sleep(165)
             except asyncio.CancelledError:
