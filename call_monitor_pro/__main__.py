@@ -36,8 +36,6 @@ async def main():
     bot = TelegramClient('call_monitor_bot', settings.api_id, settings.api_hash)
     await user.start()
     await bot.start(bot_token=settings.bot_token)
-    # Prime Telethon's entity cache so alert group IDs resolve reliably.
-    await bot.get_dialogs()
     calls = PyTgCalls(user)
     await calls.start()
     monitor = CallMonitor(user, bot, db, settings, calls, silence_path)
