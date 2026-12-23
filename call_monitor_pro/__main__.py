@@ -37,7 +37,7 @@ async def main():
     await user.start()
     await bot.start(bot_token=settings.bot_token)
     calls = PyTgCalls(user)
-    calls.start()
+    await calls.start()
     monitor = CallMonitor(user, bot, db, settings, calls, silence_path)
     user.add_event_handler(monitor.on_raw_update, events.Raw)
     register_panel(bot, db, settings, monitor)
